@@ -77,6 +77,10 @@
   .st-head { display: grid; gap: var(--cds-gap-xs); }
   .st-title { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0; text-wrap: balance; }
   .st-period { font-size: var(--cds-font-size-caption); }
+  .st-note-grid { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 2px var(--cds-gap-md); margin: 0; }
+  .st-note-grid[hidden] { display: none; }
+  .st-note-grid dt { color: var(--color-fg); font-weight: 600; }
+  .st-note-grid dd { margin: 0; }
   .st-take { margin: 0; color: var(--color-fg-muted); font-size: var(--cds-font-size-body); max-width: 70ch; }
   .st-wrap .st-take b { color: var(--color-fg); font-weight: 600; }
   .st-controls { display: flex; flex-wrap: wrap; gap: var(--cds-gap-sm); align-items: center; }
@@ -136,8 +140,20 @@
   <header class="st-head" id="overview">
     <h1 class="st-title">Stock &amp; Sales Tracker</h1>
     <p class="st-take"><b data-draw="tk-short">—</b> of <b data-draw="tk-n">—</b> SKUs with a target this month are short of stock, a shortage of <b data-draw="tk-gap">—</b>. <b data-draw="tk-focus">—</b> SKUs hold <b data-draw="tk-excess">—</b> above target that needs sell-out focus.</p>
-    <p class="st-take st-period st-month-note" data-month="2026-12">Dec 2026 – stock = Dec opening SOH (77,997 cases) + Dec releases (99,031 cases: 13,642 as shared 7 Dec, 6,724 shared 8 Dec, 29,291 shared 9 Dec, 34,270 shared 14 Dec and 15,104 shared 20 Dec) − Dec sales to date 1–21 Dec (DSR file as till 21.12.2026, 57,331 cases incl. 415 invoiced 22 Dec) = 119,697 cases. Dec target: as shared 1 Dec (84,689 cases, HTS included under RVS). Blocked stock: not deducted.</p>
-    <p class="st-take st-period st-month-note" data-month="2026-11">Nov 2026 – sales: full month 1–30 Nov, Nov closing (DSR file as till 30.11.2026). Opening stock: 1 Nov. Nov releases month to date: as shared 29 Nov plus 30 Nov releases (92,724 cases). Blocked stock (awaiting delivery): as shared 29 Nov.</p>
+    <dl class="st-take st-period st-month-note st-note-grid" data-month="2026-12">
+      <dt>Stock</dt><dd><b>119,697 cases</b> = opening 77,997 + releases 99,031 − sales 57,331</dd>
+      <dt>Sales</dt><dd>1–21 Dec (DSR as till 21.12.2026; includes 415 cases invoiced 22 Dec)</dd>
+      <dt>Releases</dt><dd>Lists shared 7, 8, 9, 14 and 20 Dec</dd>
+      <dt>Target</dt><dd>84,689 cases, shared 1 Dec (HTS counted under RVS)</dd>
+      <dt>Blocked</dt><dd>Not deducted</dd>
+    </dl>
+    <dl class="st-take st-period st-month-note st-note-grid" data-month="2026-11">
+      <dt>Status</dt><dd>Month closed</dd>
+      <dt>Sales</dt><dd>Full month 1–30 Nov (DSR as till 30.11.2026)</dd>
+      <dt>Opening</dt><dd>Stock on 1 Nov</dd>
+      <dt>Releases</dt><dd>92,724 cases (list shared 29 Nov plus 30 Nov releases)</dd>
+      <dt>Blocked</dt><dd>Awaiting delivery, as shared 29 Nov</dd>
+    </dl>
   </header>
 
   <div class="st-controls">
